@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meeting Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <span class="brand">◉ Meeting Agent</span
+      ><span id="mode" class="pill">Organizer console</span>
+    </header>
+    <main>
+      <section id="workspace">
+        <div class="intro">
+          <div>
+            <p class="eyebrow" id="company"></p>
+            <h1>Bring context to the conversation.</h1>
+            <p>Meeting history, shared visuals, and follow-up work in one place.</p>
+          </div>
+        </div>
+        <div class="columns">
+          <aside>
+            <section class="panel">
+              <h2>Start a meeting</h2>
+              <form id="meetingForm">
+                <label for="title">Meeting title</label
+                ><input id="title" required maxlength="200" placeholder="Product planning" />
+                <label for="meetingUrl"
+                  >Meeting URL <span class="muted">optional for preview</span></label
+                ><input id="meetingUrl" type="url" placeholder="https://meet.google.com/…" />
+                <p class="muted">
+                  Only invite the agent to a meeting whose participants may access this deployment's
+                  company sources. Meeting transcripts are saved.
+                </p>
+                <button>Create meeting</button>
+              </form>
+            </section>
+            <section class="panel">
+              <h2>Meeting history</h2>
+              <div id="meetings" class="stack"></div>
+            </section>
+            <section class="panel">
+              <h2>Document library</h2>
+              <p class="muted">
+                Uploads are private to the organizer until reviewed and shared with a meeting.
+              </p>
+              <form id="documentForm">
+                <label for="documentFile">Upload a document</label>
+                <input id="documentFile" type="file" accept=".pdf,.docx,.txt,.md" required />
+                <p class="muted">
+                  PDF, Word (.docx), text (.txt), and Markdown (.md) are read locally without
+                  malware scanning; use documents you trust. Up to 10 MB; PDFs up to 100 pages.
+                  Scanned pages need OCR first.
+                </p>
+                <button>Upload &amp; read</button>
+              </form>
+              <p class="muted">
+                Choose Review and share, read the text, then confirm sharing with your selected
+                meeting. After sharing, ask “Agent, summarize [filename].” Relevant text is sent to
+                Eve's model when read. Removing a file stops future retrieval; earlier answers and
+                shared meeting history may still contain its text. Sharing controls do not isolate
+                histories.
+              </p>
+              <p id="documentScope" class="muted">
+                Select a meeting to share reviewed documents with it.
+              </p>
+              <div id="documents" class="stack"></div>
+            </section>
+          </aside>
+          <div class="stack">
+            <section class="panel" id="detail">
+              <p class="muted">Create or select a meeting to get started.</p>
+            </section>
+            <section class="panel">
+              <div class="sectionTitle">
+                <h2>Review follow-up work</h2>
+                <span class="pill">Approval required</span>
+              </div>
+              <p class="muted">
+                Review the exact payload before approving. External changes are never approved by
+                meeting speech.
+              </p>
+              <div id="actions" class="stack"></div>
+            </section>
+            <section class="panel" id="jobsPanel" hidden>
+              <h2>Work queue</h2>
+              <div id="jobs"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="/js/client/home.js"></script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meeting voice agent</title>
+    <link rel="stylesheet" href="/agent.css" />
+  </head>
+  <body>
+    <!-- Recall streams this page as the bot's camera, so everything here is what
+         meeting participants see. data-mode drives the colors and glyphs. -->
+    <main class="stage" id="stage" data-mode="connecting">
+      <div class="visual">
+        <div class="ring" id="ring"></div>
+        <div class="orb">
+          <span class="glyph glyph-wait"><i></i><i></i><i></i></span>
+          <span class="glyph glyph-pass">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14" />
+            </svg>
+          </span>
+          <span class="glyph glyph-working">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            >
+              <path d="M12 3a9 9 0 1 0 9 9" />
+            </svg>
+          </span>
+          <span class="glyph glyph-ended">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            >
+              <path d="M8 8l8 8M16 8l-8 8" />
+            </svg>
+          </span>
+          <span class="glyph glyph-error">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            >
+              <path d="M12 7v6M12 17h.01" />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="status" aria-live="polite">
+        <div class="status-label" id="statusLabel">Connecting…</div>
+        <!-- One slot: the agent's caption while it has one, otherwise the hint. -->
+        <div class="detail">
+          <div class="status-sub" id="statusSub"></div>
+          <p class="caption" id="caption"></p>
+        </div>
+      </div>
+    </main>
+    <button id="startVoice" hidden>Start microphone preview</button>
+    <section id="visual" class="presentation" hidden></section>
+    <script type="module" src="/js/client/agent.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.sample
+.vercel/
+.eve/
+.workflow-data/
+.output/
+data/
+public/js/
+*.log
+.DS_Store
+
+.local/
